@@ -178,6 +178,12 @@ async def on_message(event):
     elif cmd == "/report" and arg:
         await bot.send_message(ADMIN_ID, f"⚠️ Report from {event.sender_id}: {arg}", parse_mode=None)
         await event.reply("Thanks, sent to the admin.")
+                 elif cmd == "/list" and admin:
+        rows = db.execute("SELECT id, username FROM channels").fetchall()
+        names = [f"@{u}" if u else f"no username ({i})" for i, u in rows]
+        text = "\n".join(names) or "No channels indexed."
+        for start in range(0, len(text), 4000):
+            await event.reply(text[start:start + 4000], parse_mode=None)
     elif cmd == "/add" and admin and arg:
         try:
             chat_id = await add_channel(arg)
