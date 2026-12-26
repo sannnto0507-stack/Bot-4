@@ -21,8 +21,8 @@ PER_PAGE = 10
 POLL_SECONDS = 300
 
 # Safety filter. Add your own words to blocklist.txt, one per line.
-WORDS = ["porn", "xxx", "nsfw", "nude", "onlyfans", "18+", "🔞",
-         "色情", "成人视频", "约炮", "包养", "偷拍", "裸聊"]
+WORDS = ["plkn", "didks", "kskdod", "sisodiya", "skdkskxn", "dkdnd", "dkdkd",
+         "idid", "djdj", "kdkd", "fkfk", "xndjdkk", "dkdkxl"]
 if os.path.exists("blocklist.txt"):
     with open("blocklist.txt", encoding="utf-8") as fh:
         WORDS += [w.strip() for w in fh if w.strip()]
