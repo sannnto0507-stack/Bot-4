@@ -21,7 +21,7 @@ PER_PAGE = 10
 POLL_SECONDS = 300
 
 # Safety filter. Add your own words to blocklist.txt, one per line.
-WORDS = ["plkn", "didks", "kskdod", "sisodiya", "skdkskxn", "dkdnd", "dkdkd",
+WORDS = ["plkn", "dikldks", "kskdod", "sisodiya", "skdkskxn", "dkdnd", "dkdkd",
          "idid", "djdj", "kdkd", "fkfk", "xndjdkk", "dkdkxl"]
 if os.path.exists("blocklist.txt"):
     with open("blocklist.txt", encoding="utf-8") as fh:
