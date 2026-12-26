@@ -116,8 +116,6 @@ async def sync(chat_id):
 
 async def add_channel(name):
     e = await user.get_entity(name)
-    if not isinstance(e, Channel) or not e.username:
-        raise ValueError("Only public channels and groups can be added")
     about = (await user(GetFullChannelRequest(e))).full_chat.about
     chat_id = utils.get_peer_id(e)
     db.execute("INSERT OR IGNORE INTO channels(id,username) VALUES(?,?)", (chat_id, e.username))
