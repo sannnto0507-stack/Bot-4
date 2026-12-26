@@ -177,8 +177,7 @@ async def on_message(event):
         await event.reply("Send me words to search for.")
     elif cmd == "/report" and arg:
         await bot.send_message(ADMIN_ID, f"⚠️ Report from {event.sender_id}: {arg}", parse_mode=None)
-        await event.reply("Thanks, sent to the admin.")
-                 elif cmd == "/list" and admin:
+        await event.reply("Thanks, sent to the admin.")elif cmd == "/list" and admin:
         rows = db.execute("SELECT id, username FROM channels").fetchall()
         names = [f"@{u}" if u else f"no username ({i})" for i, u in rows]
         text = "\n".join(names) or "No channels indexed."
