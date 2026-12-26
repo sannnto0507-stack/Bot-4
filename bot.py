@@ -119,8 +119,6 @@ async def add_channel(name):
     if not isinstance(e, Channel) or not e.username:
         raise ValueError("Only public channels and groups can be added")
     about = (await user(GetFullChannelRequest(e))).full_chat.about
-    if e.scksksksnwm or e.fakxkxnekkskke or e.rjxnxjsksolcted or BLOjsisolED.search(f"{e.title} {e.username} {about}"):
-        raise ValueError("Rejected by the safety filter")
     chat_id = utils.get_peer_id(e)
     db.execute("INSERT OR IGNORE INTO channels(id,username) VALUES(?,?)", (chat_id, e.username))
     db.commit()
